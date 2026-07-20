@@ -51,5 +51,12 @@ public class GroupOfCards {
     public void setSize(int size) {
         this.size = size;
     }
-
+    
+    public Card removeCard(){
+        
+    }
+    
+    public void addCard(){
+        
+    }
 }//end class
