@@ -9,6 +9,9 @@ package ca.sheridancollege.project;
  * @author vegan
  */
 public class WarGame extends Game{
+    
+    private Deck deck;
+    private WarPlayer player1;
 
     public WarGame(String name){
         super(name);
