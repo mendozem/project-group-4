@@ -6,25 +6,31 @@
 package ca.sheridancollege.project;
 
 /**
- * A class that models each Player in the game. Players have an identifier, which should be unique.
+ * A class that models each Player in the game.
+ * Each player has a unique name and a hand of cards.
  *
  * @author dancye
  * @author Paul Bonenfant Jan 2020
+ * @author Collins Noble August 2026
  */
 public abstract class Player {
 
-    private String name; //the unique name for this player
+    private String name;
+    private Hand hand;
 
     /**
-     * A constructor that allows you to set the player's unique ID
+     * Creates a player with a unique name and an empty hand.
      *
-     * @param name the unique ID to assign to this player.
+     * @param name the unique name of the player
      */
     public Player(String name) {
         this.name = name;
+        this.hand = new Hand();
     }
 
     /**
+     * Returns the player's name.
+     *
      * @return the player name
      */
     public String getName() {
@@ -32,7 +38,7 @@ public abstract class Player {
     }
 
     /**
-     * Ensure that the playerID is unique
+     * Changes the player's name.
      *
      * @param name the player name to set
      */
@@ -40,10 +46,37 @@ public abstract class Player {
         this.name = name;
     }
 
+
+
     /**
-     * The method to be overridden when you subclass the Player class with your specific type of Player and filled in
-     * with logic to play your game.
+     * Draws the top card from the player's hand.
+     *
+     * @return the card drawn, or null if the hand is empty
+     */
+    public Card drawCard() {
+        return hand.draw();
+    }
+
+    /**
+     * Adds a won card to the player's hand.
+     *
+     * @param card the card won by the player
+     */
+    public void receiveCard(Card card) {
+        hand.addCard(card);
+    }
+
+    /**
+     * Returns the number of cards currently held by the player.
+     *
+     * @return the player's card count
+     */
+    public int getCardCount() {
+        return hand.getCardCount();
+    }
+
+    /**
+     * The method to be overridden by a specific type of player.
      */
     public abstract void play();
-
 }
