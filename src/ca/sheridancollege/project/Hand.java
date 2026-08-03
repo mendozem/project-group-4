@@ -8,6 +8,16 @@ package ca.sheridancollege.project;
  *
  * @author vegan
  */
-public class Hand {
-    
+public class Hand extends GroupOfCards{
+    public Hand() {
+        super(52);
+    }
+
+    public Card draw() {
+        return removeCard();
+    }
+
+    public int getCardCount() {
+        return count();
+    }
 }

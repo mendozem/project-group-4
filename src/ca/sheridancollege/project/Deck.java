@@ -8,6 +8,21 @@ package ca.sheridancollege.project;
  *
  * @author vegan
  */
-public class Deck {
-    
+public class Deck extends GroupOfCards{
+    public Deck() {
+        super(52);
+    }
+
+    public void createDeck() {
+        for (Card.Suit suit : Card.Suit.values()) {
+            for (Card.Number number : Card.Number.values()) {
+                addCard(new WarCard(suit, number));
+            }
+        }
+    }
+
+    public Card dealCard() {
+        return removeCard();
+    }
 }
+

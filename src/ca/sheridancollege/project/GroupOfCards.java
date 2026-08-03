@@ -23,6 +23,7 @@ public class GroupOfCards {
 
     public GroupOfCards(int size) {
         this.size = size;
+        cards = new ArrayList<>();
     }
 
     /**
@@ -53,10 +54,22 @@ public class GroupOfCards {
     }
     
     public Card removeCard(){
-        
+        if (cards.isEmpty()) {
+            return null;
+        }
+
+        return cards.remove(0);
     }
     
-    public void addCard(){
-        
+    public void addCard(Card card) {
+        cards.add(card);
     }
-}//end class
+    
+    public boolean isEmpty() {
+        return cards.isEmpty();
+    }
+
+    public int count() {
+        return cards.size();
+    }
+}
