@@ -5,6 +5,7 @@
 package ca.sheridancollege.project;
 
 import java.util.ArrayList;
+import java.util.Scanner;
 
 /**
  *
@@ -15,6 +16,7 @@ public class WarGame extends Game {
     private Deck deck;
     private WarPlayer player1;
     private WarPlayer player2;
+    private Scanner input = new Scanner(System.in);
 
     public WarGame(String name, WarPlayer player1, WarPlayer player2) {
         super(name);
@@ -46,6 +48,8 @@ public class WarGame extends Game {
         Player p1 = getPlayers().get(0);
         Player p2 = getPlayers().get(1);
 
+        int round = 1;
+        
         while (checkWin() == null) {
             Card card1 = p1.drawCard();
             Card card2 = p2.drawCard();
@@ -70,6 +74,16 @@ public class WarGame extends Game {
                 pot.add(card2);
                 handleWar(p1, p2, pot);
             }
+            System.out.println(
+                p1.getName() + ": " + p1.getCardCount() + " cards");
+
+            System.out.println(
+                p2.getName() + ": " + p2.getCardCount() + " cards");
+
+            System.out.println("Press Enter for the next round");
+            input.nextLine();
+            round++;
+            
         }
 
         declareWinner();
